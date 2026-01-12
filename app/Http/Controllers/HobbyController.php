@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreHobbyRequest;
 use App\Http\Requests\UpdateHobbyRequest;
-use Illuminate\Http\Request;
 use App\Repositories\HobbyRepositories as HobbyRepository;
 
 class HobbyController extends Controller
