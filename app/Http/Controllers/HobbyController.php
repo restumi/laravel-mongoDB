@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreHobbyRequest;
+use App\Http\Requests\UpdateHobbyRequest;
 use Illuminate\Http\Request;
 use App\Repositories\HobbyRepositories as HobbyRepository;
 
@@ -20,13 +22,9 @@ class HobbyController extends Controller
         ], 200);
     }
 
-    public function store(Request $request)
+    public function store(StoreHobbyRequest $request)
     {
-
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
-        ]);
+        $request->validated();
 
         $data = $request->only(['name', 'description']);
         $hobby = $this->hobbyRepository->create($data);
@@ -36,12 +34,9 @@ class HobbyController extends Controller
         ], 201);
     }
 
-    public function update(Request $request, $id)
+    public function update(UpdateHobbyRequest $request, $id)
     {
-        $request->validate([
-            'name' => 'sometimes|required|string|max:255',
-            'description' => 'nullable|string',
-        ]);
+        $request->validated();
 
         $data = $request->only(['name', 'description']);
         $hobby = $this->hobbyRepository->update($id, $data);

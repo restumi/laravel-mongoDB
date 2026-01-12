@@ -26,8 +26,6 @@ class HobbyRepositories implements HobbyRepositoryInterfaces
 
     public function delete(string $id)
     {
-        $hobby = Hobby::findOrFail($id);
-        $hobby->delete();
-        return true;
+        return Hobby::destroy($id);
     }
 }
